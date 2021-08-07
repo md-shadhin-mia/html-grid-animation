@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <!-- Apply some CSS grid styles -->
+    <style>
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 10px;
+        }
+
+        .item {
+            background: lightblue;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.5s;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- Create a grid container with some items -->
+    <div class="grid">
+        <div class="item" style="order: 1;">6</div>
+        <div class="item" style="order: 2;">7</div>
+        <div class="item" style="order: 3;">3</div>
+        <div class="item" style="order: 4;">2</div>
+        <div class="item" style="order: 5;">5</div>
+        <div class="item" style="order: 6;">4</div>
+        <div class="item" style="order: 7;">1</div>
+        <div class="item" style="order: 8;">9</div>
+        <div class="item" style="order: 9;">8</div>
+    </div>
+
+    <script>
+        //bubble short using using interival
+        const grid = document.querySelector('.grid');
+        const items = document.querySelectorAll('.item');
+        setTimeout(bubbleShort, 1000);
+
+        async function bubbleShort() {
+            for (let i = 0; i < items.length; i++) {
+                for (let j = 0; j < items.length - i - 1; j++) {
+                    if (items[j].innerHTML > items[j + 1].innerHTML) {
+                        items[j].style.backgroundColor = 'red';
+                        items[j + 1].style.backgroundColor = 'red';
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        let temp = items[j].style.order;
+                        items[j].style.order = items[j + 1].style.order;
+                        items[j + 1].style.order = temp;
+                        items[j].style.backgroundColor = 'lightblue';
+                        items[j + 1].style.backgroundColor = 'lightblue';
+                    }
+                    else {
+                        items[j].style.backgroundColor = 'green';
+                        items[j + 1].style.backgroundColor = 'green';
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        items[j].style.backgroundColor = 'lightblue';
+                        items[j + 1].style.backgroundColor = 'lightblue';
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>
